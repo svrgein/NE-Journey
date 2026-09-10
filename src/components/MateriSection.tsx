@@ -9,6 +9,7 @@ import {
 } from "@/lib/materi";
 import { useLocalProgress } from "@/lib/useRoadmapProgress";
 import { LessonView } from "./LessonView";
+import { QuizSection } from "./QuizSection";
 import { ProgressBar } from "./ProgressBar";
 
 type MateriSectionProps = {
@@ -146,16 +147,23 @@ export function MateriSection({ activeId, onSelect }: MateriSectionProps) {
       {/* Kanan: isi materi */}
       <div ref={contentRef} className="min-w-0 scroll-mt-4">
         {active && (
-          <LessonView
-            key={active.id}
-            lesson={active}
-            isRead={!!read[active.id]}
-            onToggleRead={() => toggleRead(active.id)}
-            hasPrev={!!prev}
-            hasNext={!!next}
-            onPrev={() => prev && go(prev.id)}
-            onNext={() => next && go(next.id)}
-          />
+          <>
+            <LessonView
+              key={active.id}
+              lesson={active}
+              isRead={!!read[active.id]}
+              onToggleRead={() => toggleRead(active.id)}
+              hasPrev={!!prev}
+              hasNext={!!next}
+              onPrev={() => prev && go(prev.id)}
+              onNext={() => next && go(next.id)}
+            />
+            <QuizSection
+              key={`quiz-${active.id}`}
+              lessonId={active.id}
+              lessonTitle={active.title}
+            />
+          </>
         )}
       </div>
     </div>

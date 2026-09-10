@@ -6,13 +6,15 @@ import { SearchSection } from "./SearchSection";
 import { PlanSection } from "./PlanSection";
 import { MateriSection } from "./MateriSection";
 import { VideoSection } from "./VideoSection";
+import { FlashcardSection } from "./FlashcardSection";
 import { lessons } from "@/lib/materi";
 
-type Tab = "mulai" | "materi" | "rencana" | "video" | "cari";
+type Tab = "mulai" | "materi" | "kartu" | "rencana" | "video" | "cari";
 
 const tabs: { id: Tab; label: string; icon: string }[] = [
   { id: "mulai", label: "Mulai", icon: "🏠" },
   { id: "materi", label: "Belajar", icon: "📚" },
+  { id: "kartu", label: "Kartu", icon: "🃏" },
   { id: "rencana", label: "Rencana", icon: "🗺️" },
   { id: "video", label: "Video", icon: "🎬" },
   { id: "cari", label: "Cari", icon: "🔎" },
@@ -21,6 +23,7 @@ const tabs: { id: Tab; label: string; icon: string }[] = [
 const subtitles: Record<Tab, string> = {
   mulai: "Langkah kamu hari ini ada di sini.",
   materi: "33 pelajaran dengan analogi, dari Dasar ke Pro.",
+  kartu: "Balik kartu, hafal istilahnya, tandai yang sudah kuasai.",
   rencana: "Jadwal 12 bulan + langkah detail. Centang biar konsisten.",
   video: "18 tontonan wajib, sudah dikurasi.",
   cari: "Ketik istilah apa pun — dijelaskan langsung.",
@@ -91,6 +94,8 @@ export function AppTabs() {
           />
         ) : active === "materi" ? (
           <MateriSection activeId={activeLessonId} onSelect={setActiveLessonId} />
+        ) : active === "kartu" ? (
+          <FlashcardSection />
         ) : active === "rencana" ? (
           <PlanSection />
         ) : active === "video" ? (
